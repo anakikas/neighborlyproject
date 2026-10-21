@@ -1,0 +1,38 @@
+<!DOCTYPE HTML>
+	<html xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity6">
+	<head>
+		<title>Neighborly</title>
+		<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+	</head>
+	<body>
+
+        <form th:action="@{/logout}" method="post">
+          <input type="submit" value="Sign Out"/>
+        </form>
+
+        <h1>Neighborly posts</h1><table class="table table-striped">
+    <tr>
+      <th>Category</th>
+     <th>Title</th>
+     <th>Description</th>
+     <th>Type</th>
+     <th>Status</th>
+     <th>Date</th>
+     <th> </th>
+     <th> </th>
+    </tr>
+       <tr th:each = "announcement : ${announcements}">
+        <td th:text="${announcement.category.name}"></td>
+         <td th:text="${announcement.title}"></td>
+         <td th:text="${announcement.description}"></td>
+         <td th:text="${announcement.announcementType.name}"></td>
+         <td th:text="${announcement.status}"></td>
+         <td th:text="${announcement.date}"></td>
+         <td sec:authorize="hasAuthority('ADMIN')"><a th:href="@{/edit/{id}(id=${announcement.id})}">Edit</a></td>
+         <td sec:authorize="hasAuthority('ADMIN')"><a th:href="@{/delete/{id}(id=${announcement.id})}">Delete</a></td>
+       </tr>
+  </table>
+  <a href="/add" class="btn btn-primary">Add post</a>
+</body>
+</html>
+  
