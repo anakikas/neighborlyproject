@@ -21,7 +21,7 @@ public class AppUser {
 
 	public AppUser() {}
 	
-	// Username with unique constraint
+
 	@Column(name = "username", nullable = false, unique = true)
 	private String username;
 	

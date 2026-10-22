@@ -2,6 +2,8 @@ package fall26.neighborly.web;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.http.HttpMethod;
+import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
@@ -18,11 +20,16 @@ public class WebSecurityConfig  {
     public SecurityFilterChain configure(HttpSecurity http) throws Exception {
         http
             .authorizeHttpRequests(authorize -> authorize
-                    .requestMatchers("/resources/**").permitAll()
-                    .requestMatchers("/signup").permitAll()
-                    .requestMatchers("/admin/**").hasRole("ADMIN")
+                    .requestMatchers("/edit/**").hasAuthority("ADMIN")
+                    .requestMatchers("/delete/**").hasAuthority("ADMIN")
+                    .requestMatchers(HttpMethod.GET, "/api/**").hasAuthority("ADMIN")
+                    .requestMatchers(HttpMethod.POST, "/api/**").hasAuthority("ADMIN")
+                    .requestMatchers(HttpMethod.DELETE, "/api/**").hasAuthority("ADMIN")
                     .anyRequest().authenticated()
             )
+            .httpBasic(Customizer.withDefaults())
+            .csrf(csrf -> csrf.ignoringRequestMatchers("/api/**"))
+
             .formLogin(formlogin -> formlogin
                 .loginPage("/home")
                 .loginProcessingUrl("/login")

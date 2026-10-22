@@ -7,6 +7,9 @@ import jakarta.persistence.Id;
 import jakarta.persistence.OneToMany;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
+
 @Entity 
 public class AnnouncementType {
 
@@ -16,6 +19,7 @@ public class AnnouncementType {
 	private Long id;
     private String name;
 
+    @JsonIgnore 
     @OneToMany(mappedBy = "announcementType")
     private List<Announcement> announcements;
 
