@@ -52,12 +52,6 @@ public class NeighborlyController {
         return "addeditpost"; //addeditpost.html
     }
 
-    //Save
-    @PostMapping("/save")
-    public String save(Announcement announcement){
-        announcementRepository.save(announcement);
-        return "redirect:/postlist"; //postlist.html
-    }
 
     // Edit
     @RequestMapping(value = "/edit/{id}")
@@ -66,6 +60,16 @@ public class NeighborlyController {
 	    model.addAttribute("categories", categoryRepository.findAll());
         model.addAttribute("types", announcementTypeRepository.findAll());
 	    return "addeditpost"; //addeditpost.html
+    }
+
+    //Save
+    @PostMapping("/save")
+    public String save(@Valid Announcement announcement , BindingResult bindingResult, Model model){
+        if (bindingResult.hasErrors()) {
+        return "addeditpost"; //addeditpost.html
+        }
+        announcementRepository.save(announcement);
+        return "redirect:/postlist"; //postlist.html
     }
 
     //Delete

@@ -18,39 +18,33 @@ public class Announcement {
     @Id
 	@GeneratedValue(strategy=GenerationType.AUTO)
 	
-	@NotNull
 	private Long id;
+	
+	@NotBlank(message = "Title required")
+	@Size(min = 4, max = 40)
+	private String title;
+	
+	@NotBlank(message = "Description required")
+	@Size(max = 200)
+	private String description;
+	
+	private String status;
+	
+	private String date;
 
-
-	private String title, description, status, date;
-
-	@NotNull
+	@NotNull (message = "Choose category")
 	@ManyToOne 
 	@JoinColumn (name = "category_id")
 	private Category category;
 	
-	@NotNull
+	@NotNull (message = "Choose type")
 	@ManyToOne 
 	@JoinColumn (name = "announcement_type_id")
 	private AnnouncementType announcementType;
 
     public Announcement() {}
 	
-	public Announcement(
-		
-		@NotBlank (message = "Title required")
-		@Size(min = 4, max = 40)
-		String title, 
-		
-		@NotBlank  (message = "Descriptionrequired")
-		@Size(max = 200)
-		String description, 
-		
-
-		String status, 
-		
-		String date
-	) 
+	public Announcement(String title, String description,String status, String date) 
 		
 		{
 		this.title = title;
